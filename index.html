@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ramadhan 1447H</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="stars-bg" id="starsBg"></div>
+    <div class="container">
+      <header>
+        <p class="latin-title">Ramadhan 1447 H</p>
+        <div class="arabic-title">
+          &#x631;&#x6E3;&#x645;&#x6E8;&#x636;&#x6E3;&#x627;&#x646;
+          &#x643;&#x6E3;&#x631;&#x650;&#x64A;&#x645;
+        </div>
+        <p class="tagline">Panduan Ibadah Sehari-hari</p>
+        <div class="divider">
+          <div class="divider-line"></div>
+          <div class="divider-ornament">&#10022;</div>
+          <div class="divider-line"></div>
+        </div>
+      </header>
+      <nav>
+        <div class="nav-tabs">
+          <button class="nav-tab active" onclick="switchTab('jadwal', this)">
+            Jadwal
+          </button>
+          <button class="nav-tab" onclick="switchTab('doa', this)">Doa</button>
+          <button class="nav-tab" onclick="switchTab('amalan', this)">
+            Amalan
+          </button>
+          <button class="nav-tab" onclick="switchTab('niat', this)">
+            Niat
+          </button>
+        </div>
+      </nav>
+
+      <section id="jadwal" class="section active">
+        <div class="card" style="text-align: center">
+          <div class="countdown-label">Hitung Mundur Menuju</div>
+          <div class="countdown-type" id="cType">Berbuka Puasa</div>
+          <div class="countdown-grid">
+            <div class="countdown-unit">
+              <span class="countdown-num" id="cH">00</span>
+              <div class="countdown-unit-label">Jam</div>
+            </div>
+            <div class="countdown-sep">:</div>
+            <div class="countdown-unit">
+              <span class="countdown-num" id="cM">00</span>
+              <div class="countdown-unit-label">Menit</div>
+            </div>
+            <div class="countdown-sep">:</div>
+            <div class="countdown-unit">
+              <span class="countdown-num" id="cS">00</span>
+              <div class="countdown-unit-label">Detik</div>
+            </div>
+          </div>
+          <div class="next-info" id="nextInfo">Memuat jadwal...</div>
+        </div>
+        <div class="card">
+          <div class="prayer-header">
+            <div>
+              <div class="prayer-date" id="hijriDate">Memuat...</div>
+              <div class="prayer-city" id="cityName">Jakarta</div>
+            </div>
+            <select
+              class="city-selector"
+              id="citySelector"
+              onchange="changeCity()"
+            >
+              <option value="jakarta">Jakarta</option>
+              <option value="bandung">Bandung</option>
+              <option value="surabaya">Surabaya</option>
+              <option value="medan">Medan</option>
+              <option value="makassar">Makassar</option>
+              <option value="yogyakarta">Yogyakarta</option>
+              <option value="semarang">Semarang</option>
+            </select>
+          </div>
+          <div class="prayer-times">
+            <div class="prayer-item">
+              <div class="prayer-name">Imsak</div>
+              <div class="prayer-time" id="tImsak">--:--</div>
+            </div>
+            <div class="prayer-item">
+              <div class="prayer-name">Subuh</div>
+              <div class="prayer-time" id="tFajr">--:--</div>
+            </div>
+            <div class="prayer-item">
+              <div class="prayer-name">Dzuhur</div>
+              <div class="prayer-time" id="tDhuhr">--:--</div>
+            </div>
+            <div class="prayer-item">
+              <div class="prayer-name">Ashar</div>
+              <div class="prayer-time" id="tAsr">--:--</div>
+            </div>
+            <div class="prayer-item">
+              <div class="prayer-name">Maghrib</div>
+              <div class="prayer-time" id="tMaghrib">--:--</div>
+            </div>
+            <div class="prayer-item">
+              <div class="prayer-name">Isya</div>
+              <div class="prayer-time" id="tIsha">--:--</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="progress-header">
+            <div class="progress-title">Progress Ramadhan 1447H</div>
+            <div class="progress-pct" id="pPct">0%</div>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="pBar" style="width: 0%"></div>
+          </div>
+          <div class="progress-sub" id="pSub">Menghitung...</div>
+        </div>
+      </section>
+
+      <section id="doa" class="section">
+        <div class="doa-grid">
+          <div class="doa-card" onclick="toggleDoa(this)">
+            <span class="doa-tag">Buka Puasa</span>
+            <div class="doa-arabic">
+              اللَّهُمَّ لَكَ صُمْتُ وَبِكَ آمَنْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ
+              بِرَحْمَتِكَ يَا أَرْحَمَ الرَّاحِمِيْنَ
+            </div>
+            <div class="doa-latin">
+              Allaahumma laka shumtu wa bika aamantu wa alaa rizqika afthartu
+            </div>
+            <div class="doa-arti">
+              Ya Allah, karena-Mu aku berpuasa, kepada-Mu aku beriman, dan
+              dengan rezeki-Mu aku berbuka.
+            </div>
+            <div class="doa-toggle">Lihat Terjemahan</div>
+          </div>
+          <div class="doa-card" onclick="toggleDoa(this)">
+            <span class="doa-tag">Malam Lailatul Qadar</span>
+            <div class="doa-arabic">
+              اللَّهُمَّ إِنَّكَ عَفُوٌّ كَرِيمٌ تُحِبُّ الْعَفْوَ فَاعْفُ
+              عَنِّي
+            </div>
+            <div class="doa-latin">
+              Allaahumma innaka afuwwun tuhibbul afwa faufu annii
+            </div>
+            <div class="doa-arti">
+              Ya Allah, sesungguhnya Engkau Maha Pemaaf, Engkau menyukai maaf,
+              maka maafkanlah aku.
+            </div>
+            <div class="doa-toggle">Lihat Terjemahan</div>
+          </div>
+          <div class="doa-card" onclick="toggleDoa(this)">
+            <span class="doa-tag">Mohon Ampunan</span>
+            <div class="doa-arabic">
+              رَبَّنَا اغْفِرْ لَنَا ذُنُوبَنَا وَكَفِّرْ عَنَّا سَيِّئَاتِنَا
+              وَتَوَفَّنَا مَعَ الْأَبْرَارِ
+            </div>
+            <div class="doa-latin">
+              Rabbanaa zhalamnaa anfusanaa wa illam taghfir lanaa wa tarhamnaa
+              lanakuunanna minal khaasiriin
+            </div>
+            <div class="doa-arti">
+              Ya Tuhan kami, kami telah menzhalimi diri kami sendiri. Jika
+              Engkau tidak mengampuni dan memberi rahmat, niscaya kami termasuk
+              orang-orang yang merugi.
+            </div>
+            <div class="doa-toggle">Lihat Terjemahan</div>
+          </div>
+          <div class="doa-card" onclick="toggleDoa(this)">
+            <span class="doa-tag">Setelah Witir</span>
+            <div class="doa-arabic">
+              سُبْحَانَ الْمَلِكِ الْقُدُّوسِ، سُبُّوحٌ قُدُّوسٌ رَبُّنَا
+              وَرَبُّ الْمَلَائِكَةِ وَالرُّوحِ
+            </div>
+            <div class="doa-latin">Subhaanal malikil qudduus</div>
+            <div class="doa-arti">
+              Maha Suci Allah Raja Yang Maha Suci. Dibaca 3 kali, kali ketiga
+              dengan suara lebih tinggi dan panjang.
+            </div>
+            <div class="doa-toggle">Lihat Terjemahan</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="amalan" class="section">
+        <div class="card">
+          <div class="tracker-title">Tracker Amalan Harian</div>
+          <div class="tracker-sub">
+            Ketuk untuk menandai amalan yang sudah dilakukan hari ini
+          </div>
+          <div class="amalan-list">
+            <div class="amalan-item" onclick="toggleAmalan(this)">
+              <div class="amalan-check">
+                <span class="amalan-check-icon">&#10003;</span>
+              </div>
+              <div class="amalan-text">
+                <div class="amalan-name">Sholat Subuh</div>
+                <div class="amalan-desc">2 rakaat, awal waktu berjamaah</div>
+              </div>
+              <div class="amalan-badge">Wajib</div>
+            </div>
+            <div class="amalan-item" onclick="toggleAmalan(this)">
+              <div class="amalan-check">
+                <span class="amalan-check-icon">&#10003;</span>
+              </div>
+              <div class="amalan-text">
+                <div class="amalan-name">Sholat Dzuhur</div>
+                <div class="amalan-desc">4 rakaat berjamaah</div>
+              </div>
+              <div class="amalan-badge">Wajib</div>
+            </div>
+            <div class="amalan-item" onclick="toggleAmalan(this)">
+              <div class="amalan-check">
+                <span class="amalan-check-icon">&#10003;</span>
+              </div>
+              <div class="amalan-text">
+                <div class="amalan-name">Sholat Ashar</div>
+                <div class="amalan-desc">4 rakaat berjamaah</div>
+              </div>
+              <div class="amalan-badge">Wajib</div>
+            </div>
+            <div class="amalan-item" onclick="toggleAmalan(this)">
+              <div class="amalan-check">
+                <span class="amalan-check-icon">&#10003;</span>
+              </div>
+              <div class="amalan-text">
+                <div class="amalan-name">Sholat Maghrib</div>
+                <div class="amalan-desc">3 rakaat, segera setelah berbuka</div>
+              </div>
+              <div class="amalan-badge">Wajib</div>
+            </div>
+            <div class="amalan-item" onclick="toggleAmalan(this)">
+              <div class="amalan-check">
+                <span class="amalan-check-icon">&#10003;</span>
+              </div>
+              <div class="amalan-text">
+                <div class="amalan-name">Sholat Isya dan Tarawih</div>
+                <div class="amalan-desc">
+                  Isya 4 rakaat, Tarawih 8 atau 20 rakaat
+                </div>
+              </div>
+              <div class="amalan-badge">Wajib</div>
+            </div>
+            <div class="amalan-item" onclick="toggleAmalan(this)">
+              <div class="amalan-check">
+                <span class="amalan-check-icon">&#10003;</span>
+              </div>
+              <div class="amalan-text">
+                <div class="amalan-name">Sholat Tahajud</div>
+                <div class="amalan-desc">Minimal 2 rakaat sebelum sahur</div>
+              </div>
+              <div class="amalan-badge">Sunnah</div>
+            </div>
+            <div class="amalan-item" onclick="toggleAmalan(this)">
+              <div class="amalan-check">
+                <span class="amalan-check-icon">&#10003;</span>
+              </div>
+              <div class="amalan-text">
+                <div class="amalan-name">Tilawah Al-Quran</div>
+                <div class="amalan-desc">Target 1 juz per hari</div>
+              </div>
+              <div class="amalan-badge">Sunnah</div>
+            </div>
+            <div class="amalan-item" onclick="toggleAmalan(this)">
+              <div class="amalan-check">
+                <span class="amalan-check-icon">&#10003;</span>
+              </div>
+              <div class="amalan-text">
+                <div class="amalan-name">Sedekah</div>
+                <div class="amalan-desc">Pahala berlipat di bulan Ramadhan</div>
+              </div>
+              <div class="amalan-badge">Sunnah</div>
+            </div>
+            <div class="amalan-item" onclick="toggleAmalan(this)">
+              <div class="amalan-check">
+                <span class="amalan-check-icon">&#10003;</span>
+              </div>
+              <div class="amalan-text">
+                <div class="amalan-name">Dzikir Pagi dan Petang</div>
+                <div class="amalan-desc">Setelah Subuh dan Ashar</div>
+              </div>
+              <div class="amalan-badge">Sunnah</div>
+            </div>
+          </div>
+          <div class="tracker-summary">
+            <div class="tracker-summary-num" id="amalanCount">0 / 9</div>
+            <div class="tracker-summary-text">Amalan Hari Ini</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="niat" class="section">
+        <div class="doa-grid">
+          <div class="doa-card" onclick="toggleDoa(this)">
+            <span class="doa-tag">Niat Puasa Ramadhan</span>
+            <div class="doa-arabic">
+              نَوَيْتُ صَوْمَ غَدٍ عَنْ أَدَاءِ فَرْضِ شَهْرِ رَمَضَانَ هَذِهِ
+              السَّنَةِ لِلَّهِ تَعَالَى
+            </div>
+            <div class="doa-latin">
+              Nawaitu shauma ghadin an adaai fardhi syahri ramadhaana haadzihis
+              sanati lillaahi taala
+            </div>
+            <div class="doa-arti">
+              Aku niat berpuasa esok hari untuk menunaikan kewajiban puasa bulan
+              Ramadhan tahun ini karena Allah Taala.
+            </div>
+            <div class="doa-toggle">Lihat Terjemahan</div>
+          </div>
+          <div class="doa-card" onclick="toggleDoa(this)">
+            <span class="doa-tag">Niat Sholat Tarawih (Makmum)</span>
+            <div class="doa-arabic">
+              أُصَلِّي سُنَّةَ التَّرَاوِيْحِ رَكْعَتَيْنِ مُسْتَقْبِلَ
+              الْقِبْلَةِ مَأْمُوْمًا لِلَّهِ تَعَالَى
+            </div>
+            <div class="doa-latin">
+              Ushalli sunnatat taraawiihi rakataini mustaqbilal qiblati
+              mammuuman lillaahi taala
+            </div>
+            <div class="doa-arti">
+              Aku niat sholat sunnah Tarawih dua rakaat menghadap kiblat sebagai
+              makmum karena Allah Taala.
+            </div>
+            <div class="doa-toggle">Lihat Terjemahan</div>
+          </div>
+          <div class="doa-card" onclick="toggleDoa(this)">
+            <span class="doa-tag">Niat Zakat Fitrah (Diri Sendiri)</span>
+            <div class="doa-arabic">
+              نَوَيْتُ أَنْ أُخْرِجَ زَكَاةَ الْفِطْرِ عَنْ نَفْسِي فَرْضًا
+              لِلَّهِ تَعَالَى
+            </div>
+            <div class="doa-latin">
+              Nawaitu an ukhrija zakaatal fithri an nafsii fardhan lillaahi
+              taala
+            </div>
+            <div class="doa-arti">
+              Aku niat mengeluarkan zakat fitrah untuk diriku sendiri, fardhu
+              karena Allah Taala.
+            </div>
+            <div class="doa-toggle">Lihat Terjemahan</div>
+          </div>
+          <div class="doa-card" onclick="toggleDoa(this)">
+            <span class="doa-tag">Niat I'tikaf</span>
+            <div class="doa-arabic">
+              نَوَيْتُ الاِعْتِكَافَ فِي هَذَا الْمَسْجِدِ لِلَّهِ تَعَالَى
+            </div>
+            <div class="doa-latin">
+              Nawaitul itikaafa fii haadzal masjidi sunnatan lillaahi taala
+            </div>
+            <div class="doa-arti">
+              Aku niat i'tikaf di masjid ini sebagai sunnah karena Allah Taala.
+            </div>
+            <div class="doa-toggle">Lihat Terjemahan</div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <footer>
+      <div class="divider" style="margin-bottom: 16px">
+        <div class="divider-line"></div>
+        <div class="divider-ornament">&#10022;</div>
+        <div class="divider-line"></div>
+      </div>
+      Ramadhan 1447 H &nbsp;&middot;&nbsp; Semoga ibadah kita diterima Allah SWT
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
